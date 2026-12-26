@@ -77,9 +77,11 @@ Open `/try` on a running instance. Paste a token, then use the buttons: list too
 | 49 automated tests pass, on an in-memory store and on real Redis 7 | Verified locally |
 | Server boots and answers `/health` and `tools/list` over HTTP | Verified locally |
 | Typecheck passes | Verified locally |
-| GitHub calls against the live GitHub API | Not verified. Tests use a fake fetch. |
-| Dockerfile builds | Not verified yet. No Docker daemon where I built it; the CI `docker` job builds it. |
-| Render deployment | Not verified yet |
+| GitHub calls against the live GitHub API | Verified by hand on 26 Dec 2026 through the deployed gateway (`github_get_repo`, `github_search_issues`). Automated tests use a fake fetch. |
+| Dockerfile builds | Verified: the CI `docker` job builds it |
+| Render deployment (free web service plus free Key Value) | Verified 26 Dec 2026: starts with the Redis store, `/health` ok |
+| Live checks through `/try` | Verified by hand: token accepted, tools listed, usage counted, audit log filled, call with no token got 401, a repo owner off the allow list was refused, a burst of 40 calls gave 29 allowed and 11 refused |
+| Rate limit recovery, daily budget exhaustion and fail-closed on a Redis outage | Covered by automated tests only, not checked on the live service |
 | Real model on the evaluation set | Not verified |
 | Time saved for anyone | Not measured. Nobody uses this. |
 
