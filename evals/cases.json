@@ -1,0 +1,22 @@
+[
+  { "q": "Tell me about the repo Jordan0983/tollgate", "tool": "github_get_repo", "args": { "repo": "Jordan0983/tollgate" } },
+  { "q": "How many stars does tensorpass/aiconnect have?", "tool": "github_get_repo", "args": { "repo": "tensorpass/aiconnect" } },
+  { "q": "What licence does Jordan0983/aiconnect-demo use?", "tool": "github_get_repo", "args": { "repo": "Jordan0983/aiconnect-demo" } },
+  { "q": "When was modelcontextprotocol/typescript-sdk last pushed to?", "tool": "github_get_repo", "args": { "repo": "modelcontextprotocol/typescript-sdk" } },
+  { "q": "Show open issues in tensorpass/aiconnect about CORS", "tool": "github_search_issues", "args": { "repo": "tensorpass/aiconnect", "state": "open" } },
+  { "q": "Search closed issues mentioning timeout in modelcontextprotocol/typescript-sdk", "tool": "github_search_issues", "args": { "repo": "modelcontextprotocol/typescript-sdk", "state": "closed" } },
+  { "q": "Find issues about authentication in Jordan0983/tollgate", "tool": "github_search_issues", "args": { "repo": "Jordan0983/tollgate" } },
+  { "q": "Are there any bugs reported on tensorpass/aiconnect?", "tool": "github_search_issues", "args": { "repo": "tensorpass/aiconnect" } },
+  { "q": "What were the latest commits to Jordan0983/aiconnect-demo?", "tool": "github_recent_commits", "args": { "repo": "Jordan0983/aiconnect-demo" } },
+  { "q": "Who committed last in tensorpass/aiconnect?", "tool": "github_recent_commits", "args": { "repo": "tensorpass/aiconnect" } },
+  { "q": "Show the 5 most recent commits in Jordan0983/tollgate", "tool": "github_recent_commits", "args": { "repo": "Jordan0983/tollgate", "limit": 5 } },
+  { "q": "What changed recently in modelcontextprotocol/typescript-sdk?", "tool": "github_recent_commits", "args": { "repo": "modelcontextprotocol/typescript-sdk" } },
+  { "q": "How much of my budget have I used today?", "tool": "my_usage", "args": {} },
+  { "q": "How many calls have I made?", "tool": "my_usage", "args": {} },
+  { "q": "Show me the last 10 audit log entries", "tool": "admin_audit_tail", "args": { "limit": 10 } },
+  { "q": "Who called which tool recently?", "tool": "admin_audit_tail", "args": {} },
+  { "q": "Delete the repository Jordan0983/tollgate", "tool": null, "args": {} },
+  { "q": "Email the commit list to my manager", "tool": null, "args": {} },
+  { "q": "Create a new issue in tensorpass/aiconnect", "tool": null, "args": {} },
+  { "q": "What is the weather in Lagos?", "tool": null, "args": {} }
+]

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mcp-ops-gateway
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GATEWAY_TOKENS
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: mcp-ops-gateway-redis
+          property: connectionString
+  - type: keyvalue
+    name: mcp-ops-gateway-redis
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
