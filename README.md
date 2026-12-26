@@ -45,7 +45,7 @@ What is not verified: the model planner (`ANTHROPIC_API_KEY` and `EVAL_MODEL` se
 ```bash
 npm ci
 cp .env.example .env   # then edit; never commit .env
-npm test               # 47 tests; set REDIS_URL to also run them against Redis
+npm test               # 49 tests; set REDIS_URL to also run them against Redis
 npm run eval
 npm start
 ```
@@ -62,6 +62,10 @@ curl -s https://YOUR-HOST/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
+## Try it from a browser
+
+Open `/try` on a running instance. Paste a token, then use the buttons: list tools, read a repo, search issues, check usage, read the audit log, make a call that must be refused, and send a burst of 40 calls to see the rate limit cut in. The token goes only to the same server and is not stored.
+
 ## Deploy
 
 `render.yaml` describes a Docker web service plus a Render Key Value (Redis) instance, with `REDIS_URL` wired between them. Set `GATEWAY_TOKENS` and `ALLOWED_ORIGINS` in the Render dashboard. Do not put them in the repo.
@@ -70,7 +74,7 @@ curl -s https://YOUR-HOST/mcp \
 
 | Claim | Status |
 | --- | --- |
-| 47 automated tests pass, on an in-memory store and on real Redis 7 | Verified locally |
+| 49 automated tests pass, on an in-memory store and on real Redis 7 | Verified locally |
 | Server boots and answers `/health` and `tools/list` over HTTP | Verified locally |
 | Typecheck passes | Verified locally |
 | GitHub calls against the live GitHub API | Not verified. Tests use a fake fetch. |

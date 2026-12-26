@@ -6,6 +6,7 @@ import { createGuard } from "./gateway.js";
 import type { GithubClient } from "./github.js";
 import type { Store } from "./store.js";
 import { buildServer } from "./tools.js";
+import { TRY_PAGE } from "./try-page.js";
 
 export interface AppOptions {
   tokens: TokenRegistry;
@@ -18,17 +19,26 @@ export interface AppOptions {
 
 const isLocal = (origin: string) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 
+function sameHost(origin: string, host: string): boolean {
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export function createApp(opts: AppOptions) {
   const app = express();
   app.disable("x-powered-by");
   const guard = createGuard({ store: opts.store, audit: opts.audit, now: opts.now });
-  const allowed = (origin: string) => opts.allowedOrigins.includes(origin) || isLocal(origin);
+  const allowed = (origin: string, host?: string) =>
+    opts.allowedOrigins.includes(origin) || isLocal(origin) || (!!host && sameHost(origin, host));
 
   // Browsers must come from an allowed origin. Non-browser clients send no Origin header and pass through to auth.
   app.use((req: Request, res: Response, next: NextFunction) => {
     const origin = req.headers.origin;
     if (origin) {
-      if (!allowed(origin)) {
+      if (!allowed(origin, req.headers.host)) {
         res.status(403).json({ error: "origin not allowed" });
         return;
       }
@@ -47,6 +57,11 @@ export function createApp(opts: AppOptions) {
       return;
     }
     next();
+  });
+
+  app.get("/try", (_req, res) => {
+    res.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'");
+    res.type("html").send(TRY_PAGE);
   });
 
   app.get("/health", async (_req, res) => {
